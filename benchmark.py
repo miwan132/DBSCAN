@@ -1,4 +1,4 @@
-from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import rand_score, adjusted_rand_score
 import time
 from main import Dbscan
 from sklearn.datasets import load_iris, load_digits
@@ -7,9 +7,13 @@ from typing import Sequence
 from collections import Counter
 
 def compare_results(my_labels: Sequence[int], sk_labels: Sequence[int]) -> float:
-    wynik = adjusted_rand_score(my_labels, sk_labels)
-    print("Zgodność ARI: ", wynik)
-    return wynik
+    ri = rand_score(my_labels, sk_labels)
+    ari = adjusted_rand_score(my_labels, sk_labels)
+
+    print("RI: ", ri)
+    print("ARI: ", ari)
+
+    return ari
 
 
 def benchmark(X: Sequence[Sequence[float]], eps: float, min_samples: int) -> None:
